@@ -3,15 +3,31 @@
 // ======================================
 
 const profileBtn = document.querySelector("#profileBtn");
-
 const profileMessage = document.querySelector("#profileMessage");
+
+const welcomeMessages = [
+    "Welcome to my digital learner profile! 👋",
+    "Welcome! I am excited to share my coding journey. 💻",
+    "Hello and welcome to my learning space! 🚀",
+    "Welcome! I am learning HTML, CSS, and JavaScript. 🌐",
+    "Welcome to my profile! Let's learn and grow together. 📚",
+    "Welcome! Every line of code is a step forward. 💡"
+];
+
+let messageIndex = 0;
 
 if (profileBtn) {
 
     profileBtn.addEventListener("click", function () {
 
         profileMessage.textContent =
-            "Welcome to my digital learner profile!";
+            welcomeMessages[messageIndex];
+
+        messageIndex++;
+
+        if (messageIndex === welcomeMessages.length) {
+            messageIndex = 0;
+        }
 
     });
 
@@ -23,18 +39,14 @@ if (profileBtn) {
 // ======================================
 
 const goalInput = document.querySelector("#goalInput");
-
 const addGoalBtn = document.querySelector("#addGoalBtn");
-
 const goalMessage = document.querySelector("#goalMessage");
-
 
 if (addGoalBtn) {
 
     addGoalBtn.addEventListener("click", function () {
 
         const goal = goalInput.value.trim();
-
 
         if (goal === "") {
 
@@ -44,25 +56,18 @@ if (addGoalBtn) {
             return;
         }
 
-
-        // Save goal in browser
-
         let goals =
             JSON.parse(localStorage.getItem("goals")) || [];
 
-
         goals.push(goal);
-
 
         localStorage.setItem(
             "goals",
             JSON.stringify(goals)
         );
 
-
         goalMessage.textContent =
-            "Goal added successfully!";
-
+            "Goal added successfully! 🎉";
 
         goalInput.value = "";
 
@@ -77,17 +82,14 @@ if (addGoalBtn) {
 
 const goalList = document.querySelector("#goalList");
 
-
 if (goalList) {
 
     let goals =
         JSON.parse(localStorage.getItem("goals")) || [];
 
-
     goals.forEach(function (goal) {
 
-        const newGoal =
-            document.createElement("li");
+        const newGoal = document.createElement("li");
 
         newGoal.textContent = goal;
 
@@ -131,16 +133,9 @@ const techies = [
 
 ];
 
-
-const techieBtn =
-    document.querySelector("#techieBtn");
-
-const techieName =
-    document.querySelector("#techieName");
-
-const techieInfo =
-    document.querySelector("#techieInfo");
-
+const techieBtn = document.querySelector("#techieBtn");
+const techieName = document.querySelector("#techieName");
+const techieInfo = document.querySelector("#techieInfo");
 
 if (techieBtn) {
 
@@ -149,14 +144,11 @@ if (techieBtn) {
         const randomNumber =
             Math.floor(Math.random() * techies.length);
 
-
         const selectedTechie =
             techies[randomNumber];
 
-
         techieName.textContent =
             selectedTechie.name;
-
 
         techieInfo.textContent =
             selectedTechie.info;
@@ -170,20 +162,13 @@ if (techieBtn) {
 // INTERACT WITH WEBPAGE
 // ======================================
 
-const messageBtn =
-    document.querySelector("#messageBtn");
-
-const colorBtn =
-    document.querySelector("#colorBtn");
-
-const resetBtn =
-    document.querySelector("#resetBtn");
-
-const interactionText =
-    document.querySelector("#interactionText");
+const messageBtn = document.querySelector("#messageBtn");
+const colorBtn = document.querySelector("#colorBtn");
+const resetBtn = document.querySelector("#resetBtn");
+const interactionText = document.querySelector("#interactionText");
 
 
-// Show Message
+// SHOW MESSAGE
 
 if (messageBtn) {
 
@@ -197,33 +182,32 @@ if (messageBtn) {
 }
 
 
-// Change Background
+// CHANGE BACKGROUND
 
 if (colorBtn) {
 
     colorBtn.addEventListener("click", function () {
 
-        document.body.classList.toggle(
-            "change-background"
-        );
+        document.body.classList.toggle("beautiful-background");
+
+        interactionText.textContent =
+            "The background has changed! ✨";
 
     });
 
 }
 
 
-// Reset
+// RESET
 
 if (resetBtn) {
 
     resetBtn.addEventListener("click", function () {
 
-        interactionText.textContent =
-            "Click a button below.";
+        document.body.classList.remove("beautiful-background");
 
-        document.body.classList.remove(
-            "change-background"
-        );
+        interactionText.textContent =
+            "Click a button to interact with the webpage.";
 
     });
 

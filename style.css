@@ -1,3 +1,7 @@
+/* ======================================
+   GENERAL
+====================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,88 +10,249 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #222;
-    transition: 0.3s;
+
+    background: linear-gradient(
+        135deg,
+        #001f3f,
+        #0066ff,
+        #00a86b,
+        #ff1493
+    );
+
+    color: #000000;
+
+    min-height: 100vh;
+
+    transition: 0.5s ease;
 }
 
 
-/* Navigation */
+/* ======================================
+   NAVIGATION
+====================================== */
 
 nav {
-    background-color: #2563eb;
-    color: white;
+    background: linear-gradient(
+        90deg,
+        #000000,
+        #001f3f,
+        #ff0000
+    );
+
+    color: #00ff00;
+
     padding: 20px;
 
     display: flex;
+
     align-items: center;
-    gap: 20px;
+
+    gap: 15px;
 
     flex-wrap: wrap;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
 nav h2 {
     margin-right: auto;
+
+    color: #ff8c00;
 }
 
 nav a {
-    color: white;
+    color: #00ffff;
+
     text-decoration: none;
+
     font-weight: bold;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    background-color: #ff1493;
+
+    color: #ffff00;
 }
 
 
-/* Main */
+/* ======================================
+   MAIN
+====================================== */
 
 main {
     width: 90%;
-    max-width: 800px;
-    margin: 40px auto;
+
+    max-width: 850px;
+
+    margin: 50px auto;
 }
 
 
-/* Section */
+/* ======================================
+   PROFILE
+====================================== */
 
-section {
-    background-color: white;
+.profile {
+    background: linear-gradient(
+        135deg,
+        #00ff00,
+        #00ffff,
+        #ff1493
+    );
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    border: 5px solid #000000;
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.profile h1 {
+    color: #000000;
+
+    margin-bottom: 20px;
+
+    font-size: 32px;
+
+    text-shadow:
+        2px 2px #ff8c00;
+}
+
+
+/* ======================================
+   PROFILE CARD
+====================================== */
+
+.profile-card {
+    background: linear-gradient(
+        135deg,
+        #0066ff,
+        #800080,
+        #ff1493
+    );
+
+    color: #ffff00;
 
     padding: 30px;
 
-    border-radius: 12px;
+    margin: 25px auto;
 
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
 
-    text-align: center;
+    max-width: 650px;
+
+    border: 4px solid #ff0000;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
-section h1 {
-    color: #2563eb;
+.profile-card h2 {
+    color: #00ff00;
+
     margin-bottom: 20px;
+
+    font-size: 28px;
+}
+
+.profile-card p {
+    margin: 12px 0;
+
+    padding: 12px;
+
+    background-color: #000000;
+
+    color: #00ffff;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    border-left: 5px solid #ff8c00;
 }
 
 
-/* Cards */
+/* ======================================
+   BUTTONS
+====================================== */
 
-.card {
-    background-color: #eef4ff;
+button {
+    background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff8c00,
+        #ff1493
+    );
 
-    padding: 25px;
+    color: #ffff00;
+
+    border: 3px solid #000000;
+
+    padding: 13px 22px;
 
     border-radius: 10px;
 
-    margin: 20px 0;
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    transition: 0.3s ease;
 }
 
-.card h2 {
-    margin-bottom: 10px;
+button:hover {
+    background: linear-gradient(
+        90deg,
+        #00ff00,
+        #00ffff,
+        #0066ff
+    );
+
+    color: #000000;
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
 
-/* Goals */
+/* ======================================
+   WELCOME MESSAGE
+====================================== */
+
+#profileMessage {
+    margin-top: 20px;
+
+    color: #ff0000;
+
+    background-color: #000000;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    border: 3px solid #00ff00;
+}
+
+
+/* ======================================
+   GOALS
+====================================== */
 
 #goalList {
     text-align: left;
@@ -98,78 +263,151 @@ section h1 {
 }
 
 #goalList li {
-    background-color: #eef4ff;
+    background: linear-gradient(
+        90deg,
+        #000000,
+        #0066ff
+    );
 
-    padding: 12px;
+    color: #00ff00;
+
+    padding: 15px;
 
     margin: 10px 0;
 
-    border-radius: 6px;
+    border-radius: 8px;
+
+    border-left: 6px solid #ff1493;
 }
 
 
-/* Input */
+/* ======================================
+   INPUT
+====================================== */
 
 input {
+    padding: 13px;
+
     width: 70%;
 
-    padding: 12px;
+    background-color: #000000;
 
-    border: 1px solid #ccc;
+    color: #00ffff;
 
-    border-radius: 6px;
+    border: 3px solid #00ff00;
+
+    border-radius: 8px;
 
     font-size: 16px;
+
+    outline: none;
+}
+
+input::placeholder {
+    color: #ff8c00;
+}
+
+input:focus {
+    border-color: #ff1493;
+
+    box-shadow:
+        0 0 10px #ff1493;
 }
 
 
-/* Buttons */
+/* ======================================
+   TECHIE CARD
+====================================== */
 
-button {
-    background-color: #2563eb;
+.techie-card {
+    background: linear-gradient(
+        135deg,
+        #ff0000,
+        #800080,
+        #0066ff
+    );
 
-    color: white;
+    color: #ffff00;
 
-    border: none;
+    padding: 25px;
 
-    padding: 12px 18px;
+    margin: 20px 0;
 
-    margin: 10px 5px;
+    border-radius: 15px;
 
-    border-radius: 6px;
+    border: 4px solid #00ff00;
 
-    cursor: pointer;
-
-    font-size: 15px;
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.6);
 }
-
-button:hover {
-    background-color: #1d4ed8;
-}
-
-
-/* Messages */
-
-#profileMessage,
-#goalMessage,
-#interactionText {
-    margin-top: 20px;
-
-    font-weight: bold;
-}
-
-
-/* Techie */
 
 #techieName {
-    color: #2563eb;
+    color: #00ffff;
 
     margin-bottom: 10px;
 }
 
 
-/* Changed background */
+/* ======================================
+   INTERACTION
+====================================== */
 
-.change-background {
-    background-color: #dbeafe;
+#interactionText {
+    margin: 20px;
+
+    padding: 15px;
+
+    background-color: #000000;
+
+    color: #ff8c00;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* ======================================
+   BEAUTIFUL BACKGROUND
+====================================== */
+
+.beautiful-background {
+    background: linear-gradient(
+        135deg,
+        #ff0000,
+        #ff8c00,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #0066ff,
+        #800080,
+        #ff1493
+    );
+
+    background-size: 400% 400%;
+
+    animation: rainbowBackground 8s ease infinite;
+}
+
+
+/* ======================================
+   BACKGROUND ANIMATION
+====================================== */
+
+@keyframes rainbowBackground {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
 }
