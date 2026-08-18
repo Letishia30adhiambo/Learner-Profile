@@ -1,20 +1,31 @@
 // ======================================
-// LEARNER PROFILE
+// LEARNER PROFILE WELCOME MESSAGES
 // ======================================
 
 const profileBtn = document.querySelector("#profileBtn");
+
 const profileMessage = document.querySelector("#profileMessage");
 
 const welcomeMessages = [
+
     "Welcome to my digital learner profile! 👋",
-    "Welcome! I am excited to share my coding journey. 💻",
-    "Hello and welcome to my learning space! 🚀",
-    "Welcome! I am learning HTML, CSS, and JavaScript. 🌐",
-    "Welcome to my profile! Let's learn and grow together. 📚",
-    "Welcome! Every line of code is a step forward. 💡"
+
+    "I am excited to share my coding journey with you! 💻",
+
+    "Every day is an opportunity to learn something new. 📚",
+
+    "I am developing my skills in HTML, CSS, and JavaScript. 🚀",
+
+    "My goal is to become a confident and creative web developer. 🌐",
+
+    "I believe practice makes me better at coding. 💡",
+
+    "Welcome to my learning space! Let's explore technology together. ✨"
+
 ];
 
 let messageIndex = 0;
+
 
 if (profileBtn) {
 
@@ -25,8 +36,10 @@ if (profileBtn) {
 
         messageIndex++;
 
-        if (messageIndex === welcomeMessages.length) {
+        if (messageIndex >= welcomeMessages.length) {
+
             messageIndex = 0;
+
         }
 
     });
@@ -105,57 +118,53 @@ if (goalList) {
 // ======================================
 
 const techies = [
-
-    {
-        name: "Tim Berners-Lee",
-        info: "Creator of the World Wide Web."
-    },
-
-    {
-        name: "Ada Lovelace",
-        info: "One of the first computer programmers."
-    },
-
     {
         name: "Grace Hopper",
-        info: "Computer scientist and programmer."
+        description: "A computer scientist who helped develop early programming languages and compiler technology.",
+        image: "images/grace-hopper.jpg"
     },
 
     {
         name: "Guido van Rossum",
-        info: "Creator of Python."
+        description: "The creator of the Python programming language.",
+        image: "images/guido-van-rossum.jpg"
     },
 
     {
-        name: "James Gosling",
-        info: "Creator of Java."
-    }
+        name: "Brendan Eich",
+        description: "The creator of JavaScript, one of the most important languages for web development.",
+        image: "images/brendan-eich.jpg"
+    },
 
+    {
+        name: "Tim Berners-Lee",
+        description: "The inventor of the World Wide Web.",
+        image: "images/tim-berners-lee.jpg"
+    }
 ];
 
-const techieBtn = document.querySelector("#techieBtn");
-const techieName = document.querySelector("#techieName");
-const techieInfo = document.querySelector("#techieInfo");
+let currentTechie = 0;
 
-if (techieBtn) {
+document.getElementById("nextTechie").addEventListener("click", function () {
 
-    techieBtn.addEventListener("click", function () {
+    currentTechie++;
 
-        const randomNumber =
-            Math.floor(Math.random() * techies.length);
+    if (currentTechie >= techies.length) {
+        currentTechie = 0;
+    }
 
-        const selectedTechie =
-            techies[randomNumber];
+    document.getElementById("techieName").textContent =
+        techies[currentTechie].name;
 
-        techieName.textContent =
-            selectedTechie.name;
+    document.getElementById("techieDescription").textContent =
+        techies[currentTechie].description;
 
-        techieInfo.textContent =
-            selectedTechie.info;
+    document.getElementById("techieImage").src =
+        techies[currentTechie].image;
 
-    });
-
-}
+    document.getElementById("techieImage").alt =
+        techies[currentTechie].name;
+});
 
 
 // ======================================
